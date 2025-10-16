@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Cart</title>
+</head>
+<body>
+    <h1>View Cart</h1>
+    <div class="table-responsive">
+        <table class="table table-primary">
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Subtotal</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in cart_items %}
+                <tr>
+                    <td scope="row">{{ item.product.name }}</td>
+                    <td>{{ item.product.price }}</td>
+                    <td>
+                        <a href="{% url 'update_quantity' item.id 'decrease' %}">
+                            <button class="btn btn-sm btn-secondary">-</button>
+                        </a>
+                        {{ item.quty }}
+                        <a href="{% url 'update_quantity' item.id 'increase' %}">
+                            <button class="btn btn-sm btn-secondary">+</button>
+                        </a>
+                    </td>
+                    <td>{{ item.subtotal }}</td>
+                    <td>
+                        <a href="{% url 'remove_cart_item' item.id %}">
+                            <button class="btn btn-sm btn-danger">Remove</button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p><strong>Total: ₹{{ total }}</strong></p>
+    </div>
+</body>
+</html>
